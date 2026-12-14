@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=320">
+    <title>bzza.net</title>
+
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            overflow: hidden;
+            padding: 0;
+            margin: 0;
+            height: 100%;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        h1 {
+            color: white;
+            text-shadow: 4px 4px 1px purple;
+        }
+
+        .hanginggirl {
+            display: block;
+            margin: 20px auto 0;
+            max-width: 95%;
+            max-height: 300px;
+            filter: grayscale(1) contrast(200%);
+            cursor: pointer;
+        }
+
+        .fallingStar {
+            position: fixed;
+            top: -30px;
+            pointer-events: none;
+            z-index: 2;
+            color: white;
+            animation: fallStar linear forwards;
+            will-change: transform, opacity;
+        }
+
+        @keyframes fallStar {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .cursorStar {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            color: #c77dff;
+            text-shadow:
+                0 0 5px #c77dff,
+                0 0 10px #a855f7,
+                0 0 20px #9333ea;
+            animation: cursorFade 1s ease-out forwards;
+        }
+
+        @keyframes cursorFade {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -100%) scale(0) rotate(180deg);
+            }
+        }
+
+        .hint {
+            color: #aaa;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <img
+        class="hanginggirl"
+        src="girl.png"
+        id="musicButton"
+        draggable="false"
+        alt="Click to play music"
+    >
+
+    <h1>bzza.net</h1>
+    <p class="hint">tap the image to toggle music</p>
+
+    <audio id="music" src="a.mp3" loop></audio>
+
+    <script>
+        const image = document.getElementById("musicButton");
+        const music = document.getElementById("music");
+
+        image.addEventListener("click", function() {
+            if (music.paused) {
+                music.play().catch(function(error) {
+                    console.log("Couldn't play music:", error);
+                });
+            } else {
+                music.pause();
+            }
+        });
+    </script>
+
+    <!-- Falling stars -->
+    <script>
+        const starChars = ['✦', '✧', '✯', '✬', '✫', '*'];
+
+        function createFallingStar() {
+            const star = document.createElement("div");
+            star.className = "fallingStar";
+            star.textContent = starChars[
+                Math.floor(Math.random() * starChars.length)
+            ];
+
+            star.style.left = Math.random() * window.innerWidth + "px";
+            star.style.fontSize = (Math.random() * 8 + 10) + "px";
+            star.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+            document.body.appendChild(star);
+
+            star.addEventListener("animationend", function() {
+                star.remove();
+            });
+        }
+
+        setInterval(createFallingStar, 200);
+    </script>
+
+    <!-- Purple cursor stars -->
+    <script>
+        const purpleStars = ['✦', '✧', '✯', '✬', '✫', '⋆'];
+        let lastStarTime = 0;
+
+        document.addEventListener("pointermove", function(event) {
+            const now = Date.now();
+
+            if (now - lastStarTime < 35) return;
+            lastStarTime = now;
+
+            const star = document.createElement("div");
+            star.className = "cursorStar";
+            star.textContent = purpleStars[
+                Math.floor(Math.random() * purpleStars.length)
+            ];
+
+            star.style.left = event.clientX + "px";
+            star.style.top = event.clientY + "px";
+            star.style.fontSize = (Math.random() * 12 + 10) + "px";
+
+            document.body.appendChild(star);
+
+            star.addEventListener("animationend", function() {
+                star.remove();
+            });
+        });
+    </script>
+
+</body>
+</html>
