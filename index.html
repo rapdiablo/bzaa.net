@@ -2,7 +2,19 @@
 <html>
 <head>
     <title>bzza.net</title>
+    <script>
+const ua = navigator.userAgent;
 
+if (
+    ua.includes("Nintendo 3DS") ||
+    ua.includes("3DS") ||
+    ua.includes("Nintendo") ||
+    ua.includes("New Nintendo 3DS") ||
+    ua.includes("NintendoBrowser")
+) {
+    window.location.href = "3ds.html";
+}
+</script>
     <style>
         h1::selection {
             color: purple;
@@ -270,19 +282,7 @@
 
     </script>
 
-    <script>
-const ua = navigator.userAgent;
 
-if (
-    ua.includes("Nintendo 3DS") ||
-    ua.includes("3DS") ||
-    ua.includes("Nintendo") ||
-    ua.includes("New Nintendo 3DS") ||
-    ua.includes("NintendoBrowser")
-) {
-    window.location.href = "3ds.html";
-}
-</script>
 </body>
 </html>
 
